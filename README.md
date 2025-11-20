@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Scalable Web App – Frontend + Backend
 
-## Getting Started
+built with:
 
-First, run the development server:
+1. Next.js (React) – Frontend
+2. Node.js + Express – Backend
+3. PostgreSQL – Database
+4. TailwindCSS– Styling
+5. JWT Authentication – Secure Login
 
-```bash
+
+Frontend (Next.js)
+
+1. Beautiful responsive UI with TailwindCSS
+2. Register, Login, Dashboard
+3. Protected routes using JWT
+4. CRUD operations for tasks
+5. Search + Edit + Delete + Add tasks
+6. Fully mobile-responsive pages
+
+Backend (Node.js + Express)
+
+1. REST APIs for auth + tasks
+2. Secure password hashing with bcrypt
+3. JWT-based authentication & middleware
+4. PostgreSQL database using `pg`
+
+# Installation & Setup
+
+# Clone Repository
+
+git clone <repo-url>
+cd fr_assignment
+
+
+# 🖥️ Backend Setup
+
+
+cd backend
+npm install
+
+
+### Configure Environment Variables
+
+Create `.env` file using the template:
+
+
+PORT=5000
+DATABASE_URL=postgresql://<user>:<password>@localhost:5432/<dbname>
+JWT_SECRET=your_secret_here
+
+
+### Start Backend
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Backend will run at:
+`http://localhost:5000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Frontend Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+cd frontend
+npm install
 
-## Learn More
+### Development Server
 
-To learn more about Next.js, take a look at the following resources:
+npm run dev -- --webpack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Frontend runs on:
+ `http://localhost:3000`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Login & Dashboard
 
-## Deploy on Vercel
+* Register at `http://localhost:3000/register` 
+* Login at `http://localhost:3000/login`
+* Dashboard at `http://localhost:3000/dashboard`
+* CRUD operations on tasks
+* Protected routes using JWT stored in localStorage
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+#  API Endpoints
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### **Auth Routes**
+
+| Method | Route       | Description               |
+| ------ | ----------- | ------------------------- |
+| POST   | `/register` | Create user               |
+| POST   | `/login`    | Login user & return token |
+| GET    | `/me`       | Get logged-in user's data |
+
+### **Task Routes** (Protected)
+
+| Method | Route       | Description   |
+| ------ | ----------- | ------------- |
+| GET    | `/task`     | Get all tasks |
+| POST   | `/task`     | Add task      |
+| PUT    | `/task/:id` | Update task   |
+| DELETE | `/task/:id` | Delete task   |
+
+---
+
+#  Testing
+
+Use Postman
+
+Included features:
+
+* Authorization header: `Bearer <token>`
+* JSON-based requests
+
+# Author
+
+Stuti Mishra
+Frontend Developer Candidate
+
